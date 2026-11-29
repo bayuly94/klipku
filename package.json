@@ -11,7 +11,9 @@
     "dist:mac": "electron-builder --mac --publish never",
     "dist:mac:arm64": "electron-builder --mac --arm64 --publish never",
     "dist:mac:x64": "electron-builder --mac --x64 --publish never",
-    "engine:mac": "bash scripts/fetch-engine.sh"
+    "engine:mac": "bash scripts/fetch-engine.sh",
+    "engine:mac:arm64": "KLIPKU_ARCH=arm64 bash scripts/fetch-engine.sh",
+    "engine:mac:x64": "KLIPKU_ARCH=x64 bash scripts/fetch-engine.sh"
   },
   "devDependencies": {
     "electron": "33.2.1",

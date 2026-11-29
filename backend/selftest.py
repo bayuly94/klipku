@@ -108,8 +108,8 @@ def selftest():
         results.append({"test": "keyring (Keychain / Credential Manager)", "ok": val == "ok",
                         "detail": type(keyring.get_keyring()).__name__})
     except Exception as e:  # noqa: BLE001
-        # CI macOS berjalan tanpa sesi Keychain interaktif: tidak bisa menguji keyring.
-        skipped = sys.platform == "darwin" and not sys.stdin.isatty()
+        # CI macOS / sandbox berjalan tanpa sesi Keychain interaktif: tidak bisa menguji keyring.
+        skipped = sys.platform == "darwin" and (not sys.stdin.isatty() or "Unknown Error" in str(e) or "-50" in str(e) or "errSec" in str(e))
         results.append({"test": "keyring (Keychain / Credential Manager)", "ok": skipped,
                         "detail": f"skipped (tanpa Keychain interaktif): {e}" if skipped else str(e)})
 

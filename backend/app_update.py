@@ -7,6 +7,7 @@ import hashlib
 import os
 import platform
 import re
+import subprocess
 import sys
 import threading
 from pathlib import Path
@@ -49,11 +50,25 @@ def _platform_exts() -> tuple[str, ...]:
     return ()
 
 
+def _is_apple_silicon() -> bool:
+    if sys.platform != "darwin":
+        return False
+    mach = platform.machine().lower()
+    if mach in ("arm64", "aarch64"):
+        return True
+    try:
+        res = subprocess.run(["sysctl", "-in", "sysctl.proc_translated"],
+                             capture_output=True, text=True, check=False)
+        return res.stdout.strip() == "1"
+    except Exception:  # noqa: BLE001
+        return False
+
+
 def _arch_markers() -> tuple[str, ...]:
     """Penanda arsitektur pada nama aset macOS (bila rilis menyediakan keduanya)."""
     if sys.platform != "darwin":
         return ()
-    return ("arm64",) if platform.machine().lower() in ("arm64", "aarch64") else ("x64",)
+    return ("arm64",) if _is_apple_silicon() else ("x64",)
 
 
 def check(current_version: str) -> dict:
